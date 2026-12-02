@@ -178,8 +178,8 @@ main:
             cmp ax, 1
             je died
      
-            ;mov dh, byte [si]
-            ;mov dl, byte [si + 1]
+            ; mov dh, byte [si]  ; save an instruction by mov 16 bits from [si] into 16 bit dx
+            ; mov dl, byte [si + 1]
             mov dx, [si]
             call set_cursor_position
 
@@ -189,9 +189,9 @@ main:
 
     mov ax, [apple_pos_col]
     cmp byte [si + 1], ah
-    jne rem_tail
+    jne rem_tail  ; remove tail if apple wasnt eaten
     cmp byte [si], al
-    jne rem_tail
+    jne rem_tail  ; remove tail if apple wasnt eaten
 
     ; apple same pos as snake
     call handle_food
@@ -252,7 +252,7 @@ handle_keyboard:
 bounds_check:
     mov ah, start_row
 
-    ;mov si, [snake_head]
+    ; mov si, [snake_head]  ; snake head pos already pointed to by si
 
     cmp [si + 1], ah
     jle out_bounds
